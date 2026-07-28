@@ -13,17 +13,13 @@ class TestDataTables:
     def test_data_table(self, page: Page):
         page.goto(TEST_APP_URL)
 
-        page.locator('[href="/tables"]').click()
-        page.locator("table#table1").wait_for(state="visible")
+        page.get_by_role("link", name="Sortable Data Tables").click()
 
-        total_sum = 0
-        rows = 0
+        # get Due column elements
 
-        # TODO:
-        # 1. Get rows count in table.
-        # 2. Loop through all rows:
-        # - extract the numeric values from the "Due" column,
-        # - remove the currency symbols,
-        # - convert the value to a float and add the value to the total sum".
+        total_sum = 0.0
+
+        # Get rows count in table.
+        # Loop through all rows, extracting values and removing currency symbols
 
         assert total_sum == EXPECTED_DUE_VALUE, f"Expected Due amount: {EXPECTED_DUE_VALUE}, Actual: {total_sum}"

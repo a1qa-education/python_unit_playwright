@@ -1,5 +1,5 @@
 import pytest
-from playwright.sync_api import Page
+from playwright.sync_api import Page, expect
 
 from configs.settings import TEST_APP_URL
 
@@ -12,9 +12,8 @@ class TestAlertsHandling:
     def test_alerts_handling(self, page: Page):
         page.goto(TEST_APP_URL)
 
-        page.locator('[href="/javascript_alerts"]').click()
-        page.locator('[onclick="jsAlert()"]').click()
+        page.get_by_role("link", name="JavaScript Alerts").click()
 
-        # TODO:
-        # 1. Accept the alert.
-        # 2. Verify that the SUCCESS_ALERT_MSG is displayed.
+        # accept alert
+  
+        # expect that successfulMessage is displayed
